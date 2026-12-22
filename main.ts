@@ -24,8 +24,14 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 // Entry identity kept beside the output path so the dossier build is easy to trace in logs.
-const ENTRY = { author: 'ROOMKEY', title: 'THE ROOM IS THE KEY', slug: 'best-escape-room-game-20261221-1600' } as const;
-if (process.env.MAKEFUN_OUTPUT_DIR) console.log(`${ENTRY.title} by ${ENTRY.author} -> ${out}`);
+const ENTRY = {
+  author: 'ROOMKEY',
+  title: 'THE ROOM IS THE KEY',
+  slug: 'best-escape-room-game-20261221-1600',
+  scale: '4 ORIENTATIONS × 3 LOCKS × 12 CLUE FACES × 6 FURNITURE SETS = 864 ROOM STATES',
+  counts: '36 CLUES · 18 ROTATIONS · 24 FEATS',
+} as const;
+if (process.env.MAKEFUN_OUTPUT_DIR) console.log(`${ENTRY.title} by ${ENTRY.author} (${ENTRY.scale}; ${ENTRY.counts}) -> ${out}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
